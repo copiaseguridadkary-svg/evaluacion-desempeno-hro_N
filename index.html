@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación del Desempeño 2026 — HRO</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D2B55;
+    --blue: #1B5EA6;
+    --teal: #0A7E6E;
+    --teal-l: #E1F5EE;
+    --gold: #C8920A;
+    --gold-l: #FEF3C7;
+    --red: #C0392B;
+    --red-l: #FDECEA;
+    --green: #15803D;
+    --green-l: #DCFCE7;
+    --gray-50: #F8FAFC;
+    --gray-100: #F1F5F9;
+    --gray-200: #E2E8F0;
+    --gray-400: #94A3B8;
+    --gray-600: #475569;
+    --gray-800: #1E293B;
+    --white: #FFFFFF;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #EEF2F7;
+    color: var(--gray-800);
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* HEADER */
+  .form-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1B4B8A 100%);
+    border-top: 8px solid var(--teal);
+    padding: 36px 24px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .form-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(10,126,110,0.15);
+    pointer-events: none;
+  }
+  .header-logo {
+    width: 70px; height: 70px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 28px;
+    box-shadow: var(--shadow-md);
+  }
+  .form-header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .form-header p {
+    color: rgba(255,255,255,0.78);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .badge-row {
+    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .badge {
+    background: rgba(255,255,255,0.15);
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  .badge.teal { background: rgba(10,126,110,0.3); border-color: var(--teal); }
+
+  /* CONTAINER */
+  .container { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+  /* ALERT */
+  .alert {
+    background: var(--gold-l);
+    border: 1px solid #FCD34D;
+    border-left: 4px solid var(--gold);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin: 20px 0;
+    font-size: 13px;
+    color: #92400E;
+    line-height: 1.6;
+  }
+  .alert strong { color: #78350F; }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 16px;
+    border: 1px solid var(--gray-200);
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-title .icon {
+    width: 28px; height: 28px;
+    background: var(--teal-l);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--teal);
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .card-desc {
+    font-size: 12.5px;
+    color: var(--gray-600);
+    margin-bottom: 18px;
+    line-height: 1.5;
+    padding-left: 36px;
+  }
+
+  /* FORM FIELDS */
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-800);
+    margin-bottom: 6px;
+  }
+  .field label .req { color: var(--red); margin-left: 2px; }
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="date"],
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--gray-800);
+    background: var(--gray-50);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(27,94,166,0.12);
+    background: var(--white);
+  }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .fields-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 560px) { .fields-grid { grid-template-columns: 1fr; } }
+
+  /* SECTION HEADER */
+  .section-header {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 14px 20px;
+    margin-bottom: 0;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-header .num {
+    background: var(--teal);
+    color: var(--white);
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 14px; font-weight: 600; }
+  .section-header p { font-size: 11.5px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+
+  .section-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  /* LIKERT SCALE */
+  .likert-question {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .likert-question:last-child { border-bottom: none; padding-bottom: 0; }
+  .likert-q-text {
+    font-size: 13.5px;
+    color: var(--gray-800);
+    margin-bottom: 12px;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  .likert-scale {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .likert-option { flex: 1; min-width: 52px; }
+  .likert-option input[type="radio"] { display: none; }
+  .likert-option label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 6px 8px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--gray-50);
+    text-align: center;
+  }
+  .likert-option label .score {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gray-600);
+    line-height: 1;
+  }
+  .likert-option label .desc {
+    font-size: 10px;
+    color: var(--gray-400);
+    margin-top: 4px;
+    line-height: 1.2;
+  }
+  .likert-option input:checked + label {
+    border-color: var(--blue);
+    background: #EFF6FF;
+  }
+  .likert-option input:checked + label .score { color: var(--blue); }
+  .likert-option input:checked + label .desc { color: var(--blue); }
+  .likert-option label:hover {
+    border-color: var(--blue);
+    background: #F8FBFF;
+  }
+
+  /* Score colors per value */
+  .likert-option.v5 input:checked + label { border-color: var(--teal); background: var(--teal-l); }
+  .likert-option.v5 input:checked + label .score, .likert-option.v5 input:checked + label .desc { color: var(--teal); }
+  .likert-option.v4 input:checked + label { border-color: #2563EB; background: #EFF6FF; }
+  .likert-option.v4 input:checked + label .score, .likert-option.v4 input:checked + label .desc { color: #2563EB; }
+  .likert-option.v3 input:checked + label { border-color: var(--gold); background: var(--gold-l); }
+  .likert-option.v3 input:checked + label .score, .likert-option.v3 input:checked + label .desc { color: var(--gold); }
+  .likert-option.v2 input:checked + label { border-color: var(--red); background: var(--red-l); }
+  .likert-option.v2 input:checked + label .score, .likert-option.v2 input:checked + label .desc { color: var(--red); }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .progress-top {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+  }
+  .progress-label { font-size: 12px; color: var(--gray-600); font-weight: 500; }
+  .progress-pct { font-size: 14px; font-weight: 600; color: var(--blue); }
+  .progress-bar {
+    height: 8px;
+    background: var(--gray-100);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue) 0%, var(--teal) 100%);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+  .score-display {
+    display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap;
+  }
+  .score-chip {
+    background: var(--gray-100);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--gray-600);
+    flex: 1; min-width: 120px; text-align: center;
+  }
+  .score-chip strong { color: var(--navy); font-size: 16px; display: block; }
+
+  /* LEVEL BADGE */
+  .level-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+  }
+  .level-E { background: var(--teal-l); color: var(--teal); }
+  .level-B { background: #DBEAFE; color: #1D4ED8; }
+  .level-R { background: var(--gold-l); color: #92400E; }
+  .level-D { background: var(--red-l); color: var(--red); }
+
+  /* SUBMIT */
+  .submit-section {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .btn-submit {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    width: 100%; max-width: 320px;
+  }
+  .btn-submit:hover { background: #0A1F3D; }
+  .btn-submit:active { transform: scale(0.98); }
+  .btn-submit:disabled { background: var(--gray-400); cursor: not-allowed; }
+  .submit-note { font-size: 12px; color: var(--gray-400); margin-top: 10px; }
+
+  /* SUCCESS */
+  .success-card {
+    display: none;
+    background: var(--green-l);
+    border: 1px solid #86EFAC;
+    border-radius: var(--radius);
+    padding: 32px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .success-icon { font-size: 48px; margin-bottom: 12px; }
+  .success-card h2 { color: var(--green); font-size: 20px; margin-bottom: 8px; }
+  .success-card p { color: #166534; font-size: 13px; }
+
+  /* FOOTER */
+  .form-footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 11px;
+    color: var(--gray-400);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="form-header">
+  <div class="header-logo">🏥</div>
+  <h1>Evaluación del Desempeño 2026<br>Área de Cuidado Directo al Paciente</h1>
+  <p>Hospital Regional de Occidente San Juan de Dios · Unidad Ejecutora 243<br>Quetzaltenango, Guatemala</p>
+  <div class="badge-row">
+    <span class="badge">MSPAS 2026</span>
+    <span class="badge teal">UE 243 — HRO</span>
+    <span class="badge">Renglones 011 · 021 · 022 · 031</span>
+  </div>
+</div>
+
+<div class="container">
+  <div class="alert">
+    <strong>⚠️ Instrucciones importantes:</strong> Complete todos los campos marcados con asterisco (<span style="color:var(--red)">*</span>). La calificación va de <strong>2 a 5</strong> por subfactor (5=Excelente, 4=Bueno, 3=Regular, 2=Deficiente). Si el punteo total es menor a 75 puntos, el colaborador deberá completar el Plan de Mejora. Fecha límite: <strong>11 de septiembre de 2026</strong>.
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-bar-wrap">
+    <div class="progress-top">
+      <span class="progress-label">Progreso de la evaluación</span>
+      <span class="progress-pct" id="pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="pfill" style="width:0%"></div></div>
+    <div class="score-display">
+      <div class="score-chip">Punteo acumulado<strong id="total-score">0</strong></div>
+      <div class="score-chip">Máximo posible<strong>100</strong></div>
+      <div class="score-chip">Nivel de desempeño<strong id="level-text">—</strong></div>
+    </div>
+  </div>
+
+  <!-- DATOS GENERALES -->
+  <div class="card">
+    <div class="card-title">
+      <div class="icon">📋</div>
+      Datos Generales del Evaluado
+    </div>
+    <div class="card-desc">Complete la información del colaborador que está siendo evaluado y del evaluador responsable.</div>
+
+    <div class="fields-grid">
+      <div class="field">
+        <label>Nombre del evaluado <span class="req">*</span></label>
+        <input type="text" id="nombre" placeholder="Apellidos y nombres completos" required>
+      </div>
+      <div class="field">
+        <label>Código de empleado <span class="req">*</span></label>
+        <input type="text" id="codigo" placeholder="Ej. 204-0012345" required>
+      </div>
+      <div class="field">
+        <label>Puesto nominal <span class="req">*</span></label>
+        <select id="puesto">
+          <option value="">— Seleccione —</option>
+          <option>Médico Especialista</option>
+          <option>Médico General</option>
+          <option>Enfermera Profesional (Jefe de Sala)</option>
+          <option>Enfermera Profesional</option>
+          <option>Auxiliar de Enfermería</option>
+          <option>Técnico en Salud</option>
+          <option>Personal de Atención al Paciente</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Renglón presupuestario <span class="req">*</span></label>
+        <select id="renglon">
+          <option value="">— Seleccione —</option>
+          <option>011</option>
+          <option>021</option>
+          <option>022</option>
+          <option>031</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Servicio / Departamento <span class="req">*</span></label>
+        <select id="servicio">
+          <option value="">— Seleccione —</option>
+          <option>Medicina Interna</option>
+          <option>Cirugía General</option>
+          <option>Ginecología y Obstetricia</option>
+          <option>Pediatría y Neonatología</option>
+          <option>Emergencias y Urgencias</option>
+          <option>Unidad de Cuidados Intensivos (UCI)</option>
+          <option>Traumatología y Ortopedia</option>
+          <option>Sala de Operaciones</option>
+          <option>Consulta Externa</option>
+          <option>Sala de Recuperación</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Fecha de evaluación <span class="req">*</span></label>
+        <input type="date" id="fecha">
+      </div>
+    </div>
+
+    <div class="fields-grid" style="margin-top:4px">
+      <div class="field">
+        <label>Nombre del evaluador (jefe inmediato) <span class="req">*</span></label>
+        <input type="text" id="evaluador" placeholder="Nombre completo del evaluador" required>
+      </div>
+      <div class="field">
+        <label>Puesto del evaluador <span class="req">*</span></label>
+        <input type="text" id="puesto-eval" placeholder="Ej. Jefe de Sala — Cirugía" required>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACTOR A -->
+  <div class="section-header">
+    <div class="num">A</div>
+    <div>
+      <h2>Conocimiento del Trabajo</h2>
+      <p>Dominio de protocolos clínicos, técnicas asistenciales y normativas hospitalarias</p>
+    </div>
+  </div>
+  <div class="section-card">
+    <div class="likert-question">
+      <div class="likert-q-text">A1. Entiende las funciones y responsabilidades del puesto asistencial, y domina los protocolos clínicos y procedimientos técnicos del servicio.</div>
+      <div class="likert-scale" data-factor="A">
+        <div class="likert-option v2"><input type="radio" name="A1" id="A1-2" value="2"><label for="A1-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="A1" id="A1-3" value="3"><label for="A1-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="A1" id="A1-4" value="4"><label for="A1-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="A1" id="A1-5" value="5"><label for="A1-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+    <div class="likert-question">
+      <div class="likert-q-text">A2. Posee las habilidades y aptitudes técnicas necesarias para desempeñarse adecuadamente en el área clínica asistencial asignada.</div>
+      <div class="likert-scale" data-factor="A">
+        <div class="likert-option v2"><input type="radio" name="A2" id="A2-2" value="2"><label for="A2-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="A2" id="A2-3" value="3"><label for="A2-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="A2" id="A2-4" value="4"><label for="A2-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="A2" id="A2-5" value="5"><label for="A2-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACTOR B -->
+  <div class="section-header">
+    <div class="num">B</div>
+    <div>
+      <h2>Calidad de Trabajo</h2>
+      <p>Precisión en administración de medicamentos, registros clínicos y logro de objetivos</p>
+    </div>
+  </div>
+  <div class="section-card">
+    <div class="likert-question">
+      <div class="likert-q-text">B1. Las funciones realizadas (administración de medicamentos, procedimientos asistenciales y registros clínicos) cumplen con los requerimientos de calidad del servicio.</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="B1" id="B1-2" value="2"><label for="B1-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="B1" id="B1-3" value="3"><label for="B1-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="B1" id="B1-4" value="4"><label for="B1-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="B1" id="B1-5" value="5"><label for="B1-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+    <div class="likert-question">
+      <div class="likert-q-text">B2. Contribuye al logro de los objetivos de calidad asistencial del servicio y cumple con las órdenes médicas con precisión y oportunidad.</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="B2" id="B2-2" value="2"><label for="B2-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="B2" id="B2-3" value="3"><label for="B2-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="B2" id="B2-4" value="4"><label for="B2-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="B2" id="B2-5" value="5"><label for="B2-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACTOR C -->
+  <div class="section-header">
+    <div class="num">C</div>
+    <div>
+      <h2>Responsabilidad Clínica</h2>
+      <p>Compromiso en el turno, puntualidad en la entrega y manejo de emergencias</p>
+    </div>
+  </div>
+  <div class="section-card">
+    <div class="likert-question">
+      <div class="likert-q-text">C1. Cumple puntualmente con su jornada de trabajo, entrega de turno conforme a protocolo y los compromisos clínicos adquiridos con el servicio.</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="C1" id="C1-2" value="2"><label for="C1-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="C1" id="C1-3" value="3"><label for="C1-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="C1" id="C1-4" value="4"><label for="C1-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="C1" id="C1-5" value="5"><label for="C1-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+    <div class="likert-question">
+      <div class="likert-q-text">C2. Responde adecuadamente ante situaciones de urgencia clínica, actuando con calma, eficiencia y aplicando correctamente los protocolos de emergencia del hospital.</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="C2" id="C2-2" value="2"><label for="C2-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="C2" id="C2-3" value="3"><label for="C2-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="C2" id="C2-4" value="4"><label for="C2-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="C2" id="C2-5" value="5"><label for="C2-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACTOR D -->
+  <div class="section-header">
+    <div class="num">D</div>
+    <div>
+      <h2>Flexibilidad y Adaptabilidad</h2>
+      <p>Adaptación a cambios de carga de trabajo y disposición en situaciones críticas</p>
+    </div>
+  </div>
+  <div class="section-card">
+    <div class="likert-question">
+      <div class="likert-q-text">D1. Se adapta positivamente a variaciones en la carga de trabajo, cambios de servicio o turno y situaciones imprevistas del área hospitalaria.</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="D1" id="D1-2" value="2"><label for="D1-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="D1" id="D1-3" value="3"><label for="D1-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="D1" id="D1-4" value="4"><label for="D1-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="D1" id="D1-5" value="5"><label for="D1-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+    <div class="likert-question">
+      <div class="likert-q-text">D2. Muestra disposición positiva cuando se le solicita apoyo adicional en situaciones de alta demanda asistencial o emergencias institucionales.</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="D2" id="D2-2" value="2"><label for="D2-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="D2" id="D2-3" value="3"><label for="D2-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="D2" id="D2-4" value="4"><label for="D2-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="D2" id="D2-5" value="5"><label for="D2-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACTOR E -->
+  <div class="section-header">
+    <div class="num">E</div>
+    <div>
+      <h2>Eficiencia en el Trabajo</h2>
+      <p>Optimización del tiempo de atención y uso correcto de insumos médicos</p>
+    </div>
+  </div>
+  <div class="section-card">
+    <div class="likert-question">
+      <div class="likert-q-text">E1. Realiza adecuadamente sus funciones asistenciales en el tiempo requerido, optimizando su jornada de trabajo sin afectar la calidad de la atención.</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="E1" id="E1-2" value="2"><label for="E1-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="E1" id="E1-3" value="3"><label for="E1-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="E1" id="E1-4" value="4"><label for="E1-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="E1" id="E1-5" value="5"><label for="E1-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+    <div class="likert-question">
+      <div class="likert-q-text">E2. Hace uso correcto y responsable de los insumos médicos, equipos hospitalarios y recursos del servicio, evitando desperdicio y mal uso.</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="E2" id="E2-2" value="2"><label for="E2-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="E2" id="E2-3" value="3"><label for="E2-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="E2" id="E2-4" value="4"><label for="E2-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="E2" id="E2-5" value="5"><label for="E2-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACTOR F -->
+  <div class="section-header">
+    <div class="num">F</div>
+    <div>
+      <h2>Trabajo en Equipo Interdisciplinario</h2>
+      <p>Colaboración, resolución de conflictos y comunicación entre turnos</p>
+    </div>
+  </div>
+  <div class="section-card">
+    <div class="likert-question">
+      <div class="likert-q-text">F1. Mantiene una excelente relación con colegas, médicos, enfermeras y demás miembros del equipo interdisciplinario de salud del servicio.</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="F1" id="F1-2" value="2"><label for="F1-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="F1" id="F1-3" value="3"><label for="F1-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="F1" id="F1-4" value="4"><label for="F1-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="F1" id="F1-5" value="5"><label for="F1-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+    <div class="likert-question">
+      <div class="likert-q-text">F2. Muestra actitud conciliadora y busca soluciones constructivas en situaciones de tensión, conflicto o desacuerdo dentro del equipo de trabajo.</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="F2" id="F2-2" value="2"><label for="F2-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="F2" id="F2-3" value="3"><label for="F2-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="F2" id="F2-4" value="4"><label for="F2-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="F2" id="F2-5" value="5"><label for="F2-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACTOR G -->
+  <div class="section-header">
+    <div class="num">G</div>
+    <div>
+      <h2>Comunicación Asertiva</h2>
+      <p>Comunicación con pacientes, familias y el equipo de salud</p>
+    </div>
+  </div>
+  <div class="section-card">
+    <div class="likert-question">
+      <div class="likert-q-text">G1. Se comunica con claridad, empatía y respeto con los pacientes y sus familiares, brindando información comprensible y oportuna sobre su atención.</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="G1" id="G1-2" value="2"><label for="G1-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="G1" id="G1-3" value="3"><label for="G1-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="G1" id="G1-4" value="4"><label for="G1-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="G1" id="G1-5" value="5"><label for="G1-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+    <div class="likert-question">
+      <div class="likert-q-text">G2. Utiliza correctamente los canales institucionales de comunicación del HRO (informes, notas de enfermería, registros clínicos y comunicados internos).</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="G2" id="G2-2" value="2"><label for="G2-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="G2" id="G2-3" value="3"><label for="G2-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="G2" id="G2-4" value="4"><label for="G2-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="G2" id="G2-5" value="5"><label for="G2-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACTOR H -->
+  <div class="section-header">
+    <div class="num">H</div>
+    <div>
+      <h2>Desarrollo Profesional</h2>
+      <p>Participación en capacitaciones, actualización técnica e iniciativa de mejora</p>
+    </div>
+  </div>
+  <div class="section-card">
+    <div class="likert-question">
+      <div class="likert-q-text">H1. Desarrolla sus actividades con compromiso, responsabilidad y competencia técnica actualizada, demostrando profesionalismo en el área clínica.</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="H1" id="H1-2" value="2"><label for="H1-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="H1" id="H1-3" value="3"><label for="H1-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="H1" id="H1-4" value="4"><label for="H1-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="H1" id="H1-5" value="5"><label for="H1-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+    <div class="likert-question">
+      <div class="likert-q-text">H2. Participa activamente en capacitaciones institucionales y muestra iniciativa para mejorar sus prácticas clínicas y el servicio del área.</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="H2" id="H2-2" value="2"><label for="H2-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="H2" id="H2-3" value="3"><label for="H2-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="H2" id="H2-4" value="4"><label for="H2-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="H2" id="H2-5" value="5"><label for="H2-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACTOR I -->
+  <div class="section-header">
+    <div class="num">I</div>
+    <div>
+      <h2>Cumplimiento de Normas y Protocolos</h2>
+      <p>Bioseguridad, EPP y manejo correcto de desechos bioinfecciosos</p>
+    </div>
+  </div>
+  <div class="section-card">
+    <div class="likert-question">
+      <div class="likert-q-text">I1. Aplica correctamente las normas de bioseguridad hospitalaria: lavado de manos según protocolo, uso adecuado de Equipo de Protección Personal (EPP) y manejo de desechos bioinfecciosos.</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="I1" id="I1-2" value="2"><label for="I1-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="I1" id="I1-3" value="3"><label for="I1-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="I1" id="I1-4" value="4"><label for="I1-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="I1" id="I1-5" value="5"><label for="I1-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+    <div class="likert-question">
+      <div class="likert-q-text">I2. Realiza todas sus actividades asistenciales conforme a los manuales, protocolos y procedimientos establecidos por el Hospital Regional de Occidente.</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="I2" id="I2-2" value="2"><label for="I2-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="I2" id="I2-3" value="3"><label for="I2-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="I2" id="I2-4" value="4"><label for="I2-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="I2" id="I2-5" value="5"><label for="I2-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACTOR J -->
+  <div class="section-header">
+    <div class="num">J</div>
+    <div>
+      <h2>Vocación de Servicio y Humanización</h2>
+      <p>Empatía, trato humanizado y respeto a la dignidad del paciente</p>
+    </div>
+  </div>
+  <div class="section-card">
+    <div class="likert-question">
+      <div class="likert-q-text">J1. Brinda atención con integridad, calidez y orientación genuina al bienestar del paciente, demostrando vocación de servicio en cada intervención asistencial.</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="J1" id="J1-2" value="2"><label for="J1-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="J1" id="J1-3" value="3"><label for="J1-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="J1" id="J1-4" value="4"><label for="J1-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="J1" id="J1-5" value="5"><label for="J1-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+    <div class="likert-question">
+      <div class="likert-q-text">J2. Demuestra empatía, respeto a la dignidad del paciente y trato afectuoso hacia los usuarios y sus familias, independientemente de su condición social o cultural.</div>
+      <div class="likert-scale">
+        <div class="likert-option v2"><input type="radio" name="J2" id="J2-2" value="2"><label for="J2-2"><span class="score">2</span><span class="desc">Deficiente</span></label></div>
+        <div class="likert-option v3"><input type="radio" name="J2" id="J2-3" value="3"><label for="J2-3"><span class="score">3</span><span class="desc">Regular</span></label></div>
+        <div class="likert-option v4"><input type="radio" name="J2" id="J2-4" value="4"><label for="J2-4"><span class="score">4</span><span class="desc">Bueno</span></label></div>
+        <div class="likert-option v5"><input type="radio" name="J2" id="J2-5" value="5"><label for="J2-5"><span class="score">5</span><span class="desc">Excelente</span></label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OBSERVACIONES -->
+  <div class="card">
+    <div class="card-title">
+      <div class="icon">💬</div>
+      Observaciones del Evaluador
+    </div>
+    <div class="card-desc">Obligatorio si el punteo total es menor a 75 puntos. Describa brevemente las áreas de mejora identificadas.</div>
+    <div class="field">
+      <label>Observaciones generales sobre el desempeño del colaborador</label>
+      <textarea id="observaciones" placeholder="Describa aquí las fortalezas observadas y las áreas que requieren mejora durante el período de evaluación 2026..."></textarea>
+    </div>
+    <div class="field">
+      <label>Acciones de mejora acordadas conjuntamente</label>
+      <textarea id="acciones" placeholder="Detalle las acciones de mejora comprometidas con el colaborador (capacitaciones, mentoría, supervisión, etc.)..."></textarea>
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-section" id="submit-section">
+    <button class="btn-submit" id="btn-submit" onclick="submitForm()">
+      Enviar Evaluación del Desempeño
+    </button>
+    <p class="submit-note">Al enviar confirma que la evaluación fue realizada conjuntamente con el colaborador evaluado · RRHH HRO 2026</p>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-card" id="success-card">
+    <div class="success-icon">✅</div>
+    <h2>¡Evaluación registrada exitosamente!</h2>
+    <p style="margin-bottom:8px">La evaluación del desempeño 2026 ha sido completada.<br>Por favor imprima el resumen y entréguelo firmado al Departamento de RRHH.</p>
+    <p><strong>Fecha límite de entrega:</strong> viernes 11 de septiembre de 2026<br>
+    <strong>Contacto RRHH:</strong> talentohumanohro@gmail.com · 7931-3636 Ext. 251</p>
+  </div>
+
+  <div class="form-footer">
+    Hospital Regional de Occidente San Juan de Dios · Unidad Ejecutora 243 · MSPAS Guatemala<br>
+    Departamento de Recursos Humanos — Sección de Capacitación, Reclutamiento y Selección del Talento Humano<br>
+    Grupo 4 · Especialización en Administración y Mantenimiento Hospitalario · EEP-FIUSAC · 2026
+  </div>
+</div>
+
+<script>
+const factors = ['A','B','C','D','E','F','G','H','I','J'];
+const subfactors = ['A1','A2','B1','B2','C1','C2','D1','D2','E1','E2','F1','F2','G1','G2','H1','H2','I1','I2','J1','J2'];
+
+function getScore() {
+  let total = 0, answered = 0;
+  subfactors.forEach(sf => {
+    const sel = document.querySelector(`input[name="${sf}"]:checked`);
+    if (sel) { total += parseInt(sel.value); answered++; }
+  });
+  return { total, answered };
+}
+
+function getLevel(total) {
+  if (total >= 90) return { text: 'Excelente ⭐', cls: 'level-E' };
+  if (total >= 75) return { text: 'Bueno ✅', cls: 'level-B' };
+  if (total >= 61) return { text: 'Regular ⚠️', cls: 'level-R' };
+  if (total > 0)   return { text: 'Deficiente ❌', cls: 'level-D' };
+  return { text: '—', cls: '' };
+}
+
+function updateProgress() {
+  const { total, answered } = getScore();
+  const pct = Math.round((answered / 20) * 100);
+  document.getElementById('pct').textContent = pct + '%';
+  document.getElementById('pfill').style.width = pct + '%';
+  document.getElementById('total-score').textContent = total;
+  const lvl = getLevel(total);
+  const lt = document.getElementById('level-text');
+  lt.textContent = lvl.text;
+  lt.className = lvl.cls;
+}
+
+document.querySelectorAll('input[type="radio"]').forEach(r => {
+  r.addEventListener('change', updateProgress);
+});
+
+async function submitForm() {
+
+  const nombre = document.getElementById('nombre').value.trim();
+  const codigo = document.getElementById('codigo').value.trim();
+  const puesto = document.getElementById('puesto').value;
+  const renglon = document.getElementById('renglon').value;
+  const servicio = document.getElementById('servicio').value;
+  const fecha = document.getElementById('fecha').value;
+  const evaluador = document.getElementById('evaluador').value.trim();
+  const puestoEval = document.getElementById('puesto-eval').value.trim();
+  const observaciones = document.getElementById('observaciones').value.trim();
+  const acciones = document.getElementById('acciones').value.trim();
+
+  if (!nombre || !codigo || !puesto || !renglon || !servicio || !fecha || !evaluador) {
+    alert('⚠️ Complete todos los campos obligatorios.');
+    return;
+  }
+
+  const { answered, total } = getScore();
+
+  if (answered < 20) {
+    alert(`⚠️ Faltan ${20 - answered} preguntas.`);
+    return;
+  }
+
+  const datos = {
+    nombre,
+    codigo,
+    puesto,
+    renglon,
+    servicio,
+    fecha,
+    evaluador,
+    puestoEval,
+    observaciones,
+    acciones,
+    total
+  };
+
+  document.getElementById('btn-submit').disabled = true;
+  document.getElementById('btn-submit').textContent = 'Enviando...';
+
+  try {
+
+    await fetch("https://script.google.com/macros/s/AKfycbw7DgEsRGIvtAJnjymKe-dblT6gjdbC0uLJLAAv7FDcpwVWnI2I-e87vX3qWaGPs4M2tQ/exec", {
+      method: "POST",
+      body: JSON.stringify(datos)
+    });
+
+    document.getElementById('submit-section').style.display = 'none';
+    document.getElementById('success-card').style.display = 'block';
+
+    window.scrollTo({
+      top: document.body.scrollHeight,
+      behavior: 'smooth'
+    });
+
+  } catch(error) {
+
+    console.error(error);
+
+    alert("❌ Error al enviar datos");
+
+    document.getElementById('btn-submit').disabled = false;
+    document.getElementById('btn-submit').textContent = 'Enviar Evaluación del Desempeño';
+  }
+}
+</script>
+</body>
+</html>
